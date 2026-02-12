@@ -1,0 +1,22 @@
+[Unit]
+Description=Gemini SMS Agent
+After=network.target
+
+[Service]
+User=YOUR_GCP_USERNAME
+WorkingDirectory=/home/YOUR_GCP_USERNAME/sms-agent
+# Point to where 'gemini' and 'python' are installed
+Environment="PATH=/usr/bin:/usr/local/bin:/home/YOUR_GCP_USERNAME/.nvm/versions/node/v20/bin"
+# Add your API Keys here
+Environment="GEMINI_API_KEY=AIzaSy..."
+Environment="TWILIO_SID=AC..."
+Environment="TWILIO_AUTH_TOKEN=..."
+Environment="TWILIO_PHONE=+1555..."
+Environment="MY_PHONE=+1555..."
+
+ExecStart=/usr/bin/python3 server.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
